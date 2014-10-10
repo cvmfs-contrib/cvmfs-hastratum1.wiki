@@ -88,7 +88,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
  `# service heartbeat start`
 
- Verify it is working by trying out the commands in the [Intro to managing heartbeat](Intro-to-managing-heartbeat).
+ Verify it is working by trying out the commands in the [Intro to working with heartbeat](Intro-to-working-with-heartbeat) page.
 
 1. Add the first small repository with this command on either machine (it sets up both machines):
 
