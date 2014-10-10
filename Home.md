@@ -5,6 +5,6 @@ Please choose one of the following topics:
 1. [Overview](Overview)
 1. [Install from rpm](Install-from-rpm)
 1. [Install from source](Install-from-source)
-1. [Intro to managing heartbeat](Intro-to-managing-heartbeat)
+1. [Intro to working with heartbeat](Intro-to-working-with-heartbeat)
 1. [Build the rpm](Build-the-rpm)
 
