@@ -105,11 +105,11 @@ These are the instructions for installing from rpm.  They have been tested only 
   /var/log/cvmfs/cvmfs-pull.log
   /var/log/cvmfs/cvmfs-push.log
   ```
-  To verify that there were no errors.
+  To verify that the repository was successfully pulled and pushed without errors.
 
 1. Create /etc/cron.d/cvmfs-hastratum1 with the following line on both machines:
   ```
-  0,15,30,45 * * * * root [ "`cl_status rscstatus 2>/dev/null`" == "all" ] && pull_and_push
+  0,15,30,45 * * * * root [ "`cl_status rscstatus 2>/dev/null`" == "all" ] && /usr/sbin/pull_and_push
   ```
   If you're maintaining a large stratum 1, instead of the numbers in the first column use the ones for your site at https://twiki.cern.ch/twiki/bin/view/CvmFS/StratumOnes.
 
