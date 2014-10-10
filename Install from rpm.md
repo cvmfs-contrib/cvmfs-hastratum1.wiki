@@ -1,6 +1,6 @@
 These are the instructions for installing from rpm.  They have been tested only on RHEL5 and RHEL6 based systems.  All of the install steps have to be performed on both machines; all the configuration on both machines has to be identical.  All the configuration has to be done as the root user.
 
-1. If you will be installing a squid for monitoring, first follow the instructions at https://twiki.grid.iu.edu/bin/view/Documentation/Release3/InstallCvmfsStratum1.  If you will not be, then do these commands from there:
+1. If you will be installing a squid for monitoring, first follow the instructions at https://twiki.grid.iu.edu/bin/view/Documentation/Release3/InstallCvmfsStratum1.  If you will not be, then do these commands from that page on both machines:
 
  `# rpm -i http://frontier.cern.ch/dist/rpms/RPMS/noarch/frontier-release-1.1-1.noarch.rpm`
 
@@ -12,11 +12,20 @@ These are the instructions for installing from rpm.  They have been tested only 
 
  `# rpm -i http://cvmrepo.web.cern.ch/cvmrepo/yum/cvmfs/EL/5/x86_64/cvmfs-release-2-4.el6.noarch.rpm`
 
-1. Do this command to install all the package and dependencies:
+1. Do this command to install all the package and dependencies on both machines:
 
  `# yum -y install cvmfs-hastratum1`
 
-1. For each of the following files, copy them to the corresponding file without a '.in' and then edit the copy:
+1. If your site uses kerberos authentication, know that the scripts manage the kerberos credentials so they can run for a long time or from cron.  For that reason you need to add two lines of the following form to ~/.k5login on your machines:
+  ```
+  host/HOST1NAME@YOUR.DOMAIN
+  host/HOST2NAME@YOUR.DOMAIN
+  ```
+  where HOST1NAME and HOST2NAME are the fully qualified domain name of your two machines and YOUR.DOMAIN is your keberos domain.  For the purposes of manually copying files during some of the following steps, if you don't otherwise have it set up so you can copy between the machines without a password, you may want to run `kinit -k` to initialize the host keberos credentials for your commands.
+
+  If your site does not use kerberos authentication, set up the two machines to be able to connect as root between each other without a password such as with a special key in ~root/.ssh/authorized_keys.
+
+1. For each of the following files, on one of the machines copy them to the corresponding file without a '.in' and then edit the copy:
 
  ```
  /etc/cvmfs/hastratum1.conf.in
@@ -38,7 +47,7 @@ These are the instructions for installing from rpm.  They have been tested only 
    ```
    <br>(but copy the same result to both machines, don't re-run it on both)
 
- After have made your edits on one machine copy the files to the other machine so they're identical.
+ After have made your edits on one machine, copy the files to the other machine so they're identical.
 
 1. Create `/etc/httpd/conf.d/cvmfs.conf` with the following contents
   ```
@@ -69,32 +78,41 @@ These are the instructions for installing from rpm.  They have been tested only 
 
   If you are not using squid, also add `Listen 8000` to the top of the above configuration file.
 
-  Then run these commands:
+  Copy the file to the other machine and then run these commands on both machines:
   ```
   # chkconfig httpd on
   # service httpd start
   ```
 
-1. Start heartbeat:
+1. Start heartbeat on both machines:
 
  `# service heartbeat start`
 
  Verify it is working by trying out the commands in the [Intro to managing heartbeat](Intro-to-managing-heartbeat).
 
-1. If your site uses kerberos authentication, know that the scripts manage the kerberos credentials so they can run for a long time or from cron.  For that reason you need to add two lines of the following form to ~/.k5login on your machines:
-  ```
-  host/HOST1NAME@YOUR.DOMAIN
-  host/HOST2NAME@YOUR.DOMAIN
-  ```
-  where HOST1NAME and HOST2NAME are the fully qualified domain name of your two machines and YOUR.DOMAIN is your keberos domain.
-
-  If your site does not use kerberos authentication, set up the two machines to be able to connect as root between each other without a password such as with a special key in ~root/.ssh/authorized_keys. 
-
 1. Add the first small repository with this command on either machine (it sets up both machines):
 
   `# add-repository config-egi.egi.eu http://cvmfs-egi.gridpp.rl.ac.uk:8000`
 
-  If anything goes wrong, you will need to 
+  If anything goes wrong, you will need to run `remove-repository config-egi.egi.eu` on either machine to clean up the partially created repository.
+
+1. After a repository is successfully created, try a test run of this command:
+
+  `# pull_and_push`
+
+  It normally runs from cron only on the master machine so all its output goes to logs.  Check the logs in
+  ```
+  /var/log/cvmfs/cvmfs-pull.log
+  /var/log/cvmfs/cvmfs-push.log
+  ```
+  To verify that there were no errors.
+
+1. Create /etc/cron.d/cvmfs-hastratum1 with the following line on both machines:
+  ```
+  0,15,30,45 * * * * root [ "`cl_status rscstatus 2>/dev/null`" == "all" ] && pull_and_push
+  ```
+  If you're maintaining a large stratum 1, instead of the numbers in the first column use the ones for your site at https://twiki.cern.ch/twiki/bin/view/CvmFS/StratumOnes.
+
 
  
 
