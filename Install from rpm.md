@@ -38,7 +38,31 @@ These are the instructions for installing from rpm.  They have been tested only 
    ```
    <br>(but copy the same result to both machines, don't re-run it on both)
 
-1. next step
+1. Create `/etc/httpd/conf.d/cvmfs.conf` with the following contents
+  ```
+  Listen 8080
+  Alias /opt /storage/cvmfs
+  Alias /cvmfs/storage/cvmfs
+  <Directory "/storage/cvmfs"> 
+      Options -MultiViews FollowSymLinks -Indexes
+      AllowOverride All 
+      Order allow,deny 
+      Allow from all
+
+      EnableMMAP Off 
+      EnableSendFile Off
+
+      AddType application/x-cvmfs .cvmfspublished .cvmfswhitelist
+
+      Header unset Last-Modified
+      FileETag None
+
+      ExpiresActive On
+      ExpiresDefault "access plus 3 days" 
+      ExpiresByType text/html "access plus 15 minutes" 
+      ExpiresByType application/x-cvmfs "access plus 2 minutes"
+  </Directory>
+```
  
 
 
