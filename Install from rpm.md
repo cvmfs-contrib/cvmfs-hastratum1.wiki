@@ -12,7 +12,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
  `# rpm -i http://cvmrepo.web.cern.ch/cvmrepo/yum/cvmfs/EL/5/x86_64/cvmfs-release-2-4.el6.noarch.rpm`
 
-1. Do this command to install all the package and dependencies on both machines:
+1. Do this command on both machines to install the package and dependencies:
 
  `# yum -y install cvmfs-hastratum1`
 
@@ -29,9 +29,9 @@ These are the instructions for installing from rpm.  They have been tested only 
 
  ```
  /etc/cvmfs/hastratum1.conf.in
- /etc/ha.d/authkeys.in
  /etc/ha.d/ha.cf.in
  /etc/ha.d/haresources.in
+ /etc/ha.d/authkeys.in
  ```
 
  Things to change in the files:
