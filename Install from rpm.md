@@ -88,6 +88,8 @@ These are the instructions for installing from rpm.  They have been tested only 
   ```
   where HOST1NAME and HOST2NAME are the fully qualified domain name of your two machines and YOUR.DOMAIN is your keberos domain.
 
+  If your site does not use kerberos authentication, set up the two machines to be able to connect as root between each other without a password such as with a special key in ~root/.ssh/authorized_keys. 
+
 1. Add the first small repository with this command on either machine (it sets up both machines):
 
   `# add-repository config-egi.egi.eu http://cvmfs-egi.gridpp.rl.ac.uk:8000`
