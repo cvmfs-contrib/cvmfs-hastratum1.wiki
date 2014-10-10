@@ -6,6 +6,4 @@ In order to build the rpm, assuming you have set up your own standard RPMBUILD a
  ```tar chvf cvmfs-hastratum1-$VERSION.tgz --exclude .git cvmfs-hastratum1-$VERSION```
 1. In your RPMBUILD/SPEC directory, make a cvmfs-hastratum1.spec symlink pointing to the file in your working area.
 1. In the same directory build with <br>
- ```
- rpmbuild -ba cvmfs-hastratum1.spec
- ```
+ ```rpmbuild -ba cvmfs-hastratum1.spec```
