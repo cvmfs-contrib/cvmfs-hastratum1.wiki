@@ -1,5 +1,3 @@
-# cmvfs-hastratum1 main wiki
-
 Please choose one of the following topics:
 
 1. Install from rpm
