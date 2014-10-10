@@ -3,8 +3,8 @@ Welcome to the **cvmfs-hastratum1** documentation page.  This package is a set o
 Please choose one of the following topics:
 
 1. [Overview](Overview)
-1. [Install from rpm](Install-from-rpm)
-1. [Install from source](Install-from-source)
+1. [Installing from rpm](Installing-from-rpm)
+1. [Installing from source](Installing-from-source)
 1. [Intro to working with heartbeat](Intro-to-working-with-heartbeat)
-1. [Build the rpm](Build-the-rpm)
+1. [Building the rpm](Building-the-rpm)
 
