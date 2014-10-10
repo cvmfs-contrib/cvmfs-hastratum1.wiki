@@ -1,7 +1,7 @@
-To be written
+Logs for heartbeat go into /var/log/ha-log and /var/log/ha-debug.  When there are problems, it is important to consult them.
 
-cl_status
-ifconfig/ipaddr show
-hb_takeover, hb_standby
+To find out which machine is the master, run the command `cl_status rscstatus`.  It should show "all" on the master and "none" on the backup.  You can also do 'ip addr show' or 'ifconfig' and find out if the service IP is being served.
 
-Warn about stopping networking for more than a few seconds, split brain, how to recover.
+In order to manually swap which machine is master, run `/usr/share/heartbeat/hb_takeover` or `/usr/share/heartbeat/hb_standby` to take the mastership or give away the mastership, respectively.
+
+Note that if networking is stopped on one machine for more than 15 seconds and then restarted, or one machine freezes for that long, or for some other reason they can't communicate, after it restarts both of the machines will think they're master.  This is known as a "split brain" situation, and heartbeat has a very hard time automatically recovering from that.  It's best to avoid that situation completely.  It helps to have a second point-to-point network between the machines so they can still communicate if there's a network outage.  If it does get in the situation, the logs will show there's a split brain, and one or both of them will be stuck with a cl_status rscstatus of "transition".  To manually recover, you may be able to do 'service heartbeat stop' on one of the machines, but even that might not work.  Sometimes to recover you need to do kill -9 -PID' where PID is the process ID of the heartbeat master control process, and then quickly do `ip addr del dev eth0 SERVICEIP` where eth0 is the network device and SERVICEIP is the service IP address.  Then the other machine should recover and become 'cl_status rscstatus' of "all".  At that point do 'service heartbeat start' on the machine where heartbeat was killed and it should all be stable.
