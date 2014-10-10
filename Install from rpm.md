@@ -16,13 +16,24 @@ These are the instructions for installing from rpm.  They have been tested only 
 
  `yum -y install cvmfs-hastratum1`
 
-1. For each of the following files, copy them to the corresponding file without a '.in' and then edit them:
+1. For each of the following files, copy them to the corresponding file without a '.in' and then edit the copy:
 
-```
-  /etc/cvmfs/hastratum1.conf.in
-  /etc/ha.d/authkeys.in
-  /etc/ha.d/ha.cf.in
-  /etc/ha.d/haresources.in
-```
+ ```
+ /etc/cvmfs/hastratum1.conf.in
+ /etc/ha.d/authkeys.in
+ /etc/ha.d/ha.cf.in
+ /etc/ha.d/haresources.in
+ ```
+
+ Things to change in the files:
+ * HOST1NAME and HOST2NAME - fully qualified domain names of your two machines
+ * HOST1IP and HOST2IP - the IP addresses of your two machines
+ * /storage/cvmfs - you can change this to a different directory if your big filesystem is elsewhere, but don't use /srv/cvmfs because that is used for something else
+ * PASSWORD - make this a unique, hard to guess password, for example the output of
+   ```dd if=/dev/urandom count=4 2>/dev/null | md5sum | cut -c1-32```
+   (but copy the same result to both machines, don't re-run it on both)
+
+1. next step
+ 
 
 
