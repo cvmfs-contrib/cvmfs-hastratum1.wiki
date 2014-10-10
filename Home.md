@@ -2,9 +2,9 @@ Welcome to the **cvmfs-hastratum1** documentation page.  This package is a set o
 
 Please choose one of the following topics:
 
-1. [Design](Design)
+1. [Overview](Overview)
 1. [Install from rpm](Install-from-rpm)
-1. [Build the rpm](Build-the-rpm)
 1. [Install from source](Install-from-source)
-
+1. [Intro to managing heartbeat](Intro-to-managing-heartbeat)
+1. [Build the rpm](Build-the-rpm)
 
