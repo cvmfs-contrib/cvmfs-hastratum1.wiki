@@ -1,6 +1,6 @@
 These are the instructions for installing from rpm.  They have been tested only on RHEL5 and RHEL6 based systems.  All of the install steps have to be performed on both machines; all the configuration on both machines has to be identical.  All the configuration has to be done as the root user.
 
-1. If you will be installing a squid for monitoring, first follow the instructions at https://twiki.grid.iu.edu/bin/view/Documentation/Release3/InstallCvmfsStratum1.  If you will not be, then do at least these commands.  On any system:
+1. If you will be installing a squid for monitoring, first follow the instructions at https://twiki.grid.iu.edu/bin/view/Documentation/Release3/InstallCvmfsStratum1.  If you will not be, then do these commands from there:
 
  `# rpm -i http://frontier.cern.ch/dist/rpms/RPMS/noarch/frontier-release-1.1-1.noarch.rpm`
 
@@ -38,6 +38,8 @@ These are the instructions for installing from rpm.  They have been tested only 
    ```
    <br>(but copy the same result to both machines, don't re-run it on both)
 
+ After have made your edits on one machine copy the files to the other machine so they're identical.
+
 1. Create `/etc/httpd/conf.d/cvmfs.conf` with the following contents
   ```
   Listen 8080
@@ -72,6 +74,25 @@ These are the instructions for installing from rpm.  They have been tested only 
   # chkconfig httpd on
   # service httpd start
   ```
+
+1. Start heartbeat:
+
+ `# service heartbeat start`
+
+ Verify it is working by trying out the commands in the [Intro to managing heartbeat](Intro-to-managing-heartbeat).
+
+1. If your site uses kerberos authentication, know that the scripts manage the kerberos credentials so they can run for a long time or from cron.  For that reason you need to add two lines of the following form to ~/.k5login on your machines:
+  ```
+  host/HOST1NAME@YOUR.DOMAIN
+  host/HOST2NAME@YOUR.DOMAIN
+  ```
+  where HOST1NAME and HOST2NAME are the fully qualified domain name of your two machines and YOUR.DOMAIN is your keberos domain.
+
+1. Add the first small repository with this command on either machine (it sets up both machines):
+
+  `# add-repository config-egi.egi.eu http://cvmfs-egi.gridpp.rl.ac.uk:8000`
+
+  If anything goes wrong, you will need to 
 
  
 
