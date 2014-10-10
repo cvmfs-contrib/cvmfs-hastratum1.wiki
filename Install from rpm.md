@@ -42,7 +42,7 @@ These are the instructions for installing from rpm.  They have been tested only 
   ```
   Listen 8080
   Alias /opt /storage/cvmfs
-  Alias /cvmfs/storage/cvmfs
+  Alias /cvmfs /storage/cvmfs
   <Directory "/storage/cvmfs"> 
       Options -MultiViews FollowSymLinks -Indexes
       AllowOverride All 
@@ -63,6 +63,16 @@ These are the instructions for installing from rpm.  They have been tested only 
       ExpiresByType application/x-cvmfs "access plus 2 minutes"
   </Directory>
 ```
+  No "RewriteRule" is needed because the add-repository command inserts symbolic links for the short name for cern.ch and opensciencegrid.org repositories for backward compatibility.
+
+  If you are not using squid, also add `Listen 8000` to the top of the above configuration file.
+
+  Then run these commands:
+  ```
+  # chkconfig httpd on
+  # service httpd start
+  ```
+
  
 
 
