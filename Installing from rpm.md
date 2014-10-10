@@ -113,6 +113,11 @@ These are the instructions for installing from rpm.  They have been tested only 
   ```
   If you're maintaining a large stratum 1, instead of the numbers in the first column use the ones for your site at https://twiki.cern.ch/twiki/bin/view/CvmFS/StratumOnes.
 
+  Also add this cron entry for cleaning up old temporary files daily:
+  ```
+  0 9 * * * root   find /srv/cvmfs/*.*/data/txn -name "*.*" -mtime +2|xargs rm -f
+  ```
+
 
  
 
