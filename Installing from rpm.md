@@ -60,6 +60,7 @@ These are the instructions for installing from rpm.  They have been tested only 
       Order allow,deny 
       Allow from all
 
+      KeepAlive On
       EnableMMAP Off 
       EnableSendFile Off
 
