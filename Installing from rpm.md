@@ -52,6 +52,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 1. Create `/etc/httpd/conf.d/cvmfs.conf` with the following contents
   ```
   Listen 8080
+  KeepAlive On
   Alias /opt /storage/cvmfs
   Alias /cvmfs /storage/cvmfs
   <Directory "/storage/cvmfs"> 
@@ -60,7 +61,7 @@ These are the instructions for installing from rpm.  They have been tested only 
       Order allow,deny 
       Allow from all
 
-      KeepAlive On
+
       EnableMMAP Off 
       EnableSendFile Off
 
