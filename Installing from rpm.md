@@ -117,7 +117,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
   Also add this cron entry for cleaning up old temporary files daily:
   ```
-  0 9 * * * root   find /srv/cvmfs/*.*/data/txn -name "*.*" -mtime +2|xargs rm -f
+  0 9 * * * root   find /srv/cvmfs/*.*/data/txn -name "*.*" -mtime +2 2>/dev/null|xargs rm -f
   ```
 
 
