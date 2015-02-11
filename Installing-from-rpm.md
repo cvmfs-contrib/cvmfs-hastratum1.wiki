@@ -56,8 +56,13 @@ These are the instructions for installing from rpm.  They have been tested only 
   ```
   Listen 8080
   KeepAlive On
-  Alias /opt /storage/cvmfs
-  Alias /cvmfs /storage/cvmfs
+  RewriteEngine On
+  # Point /opt to /cvmfs for backward compatibility of old CERN client configs
+  RewriteRule ^/opt/(.*)$ /cvmfs/$1
+  # Mark api URLs as pass-through to be caught by WSGIScriptAliasMatch below
+  RewriteRule ^/cvmfs/([^/]+)/api/(.*)$ /cvmfs/$1/api/$2 [PT]
+  # Change /cvmfs to where the storage is
+  RewriteRule ^/cvmfs/(.*)$ /storage/cvmfs/$1
   <Directory "/storage/cvmfs"> 
       Options -MultiViews FollowSymLinks -Indexes
       AllowOverride All 
@@ -78,8 +83,15 @@ These are the instructions for installing from rpm.  They have been tested only 
       ExpiresByType text/html "access plus 15 minutes" 
       ExpiresByType application/x-cvmfs "access plus 2 minutes"
   </Directory>
+
+  # Enable the api functions
+  WSGIDaemonProcess cvmfs-api processes=2 display-name=%{GROUP} \
+        python-path=/usr/share/cvmfs-server/webapi
+  WSGIProcessGroup cvmfs-api
+  WSGISocketPrefix /var/run/wsgi
+  WSGIScriptAliasMatch /cvmfs/([^/]+)/api /var/www/wsgi-scripts/cvmfs-api.wsgi/$1
 ```
-  No "RewriteRule" is needed because the add-repository command inserts symbolic links for the short name for cern.ch and opensciencegrid.org repositories for backward compatibility.
+  No "RewriteRule" for supporting short repository names because the add-repository command inserts symbolic links for the short name for cern.ch and opensciencegrid.org repositories for backward compatibility.
 
   If you are not using squid, also add `Listen 8000` to the top of the above configuration file.
 
