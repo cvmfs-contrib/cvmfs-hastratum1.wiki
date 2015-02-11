@@ -12,9 +12,9 @@ These are the instructions for installing from rpm.  They have been tested only 
 
  `# rpm -i http://cvmrepo.web.cern.ch/cvmrepo/yum/cvmfs/EL/6/x86_64/cvmfs-release-2-4.el6.noarch.rpm`
 
-1. Do this command on both machines to install the package and dependencies:
+1. Do this command on both machines to install the package and dependencies including cvmfs-2.1.20:
 
- `# yum -y install cvmfs-hastratum1`
+ `# yum -y --enablerepo=cernvm-testing install cvmfs-hastratum1 cvmfs-config-default mod_wsgi`
 
 1. If your site uses kerberos authentication, know that the scripts manage the kerberos credentials so they can run for a long time or from cron.  For that reason you need to add two lines of the following form to ~/.k5login on your machines:
   ```
