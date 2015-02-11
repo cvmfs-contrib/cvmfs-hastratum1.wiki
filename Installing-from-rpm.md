@@ -10,7 +10,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
  or on RHEL6-based systems do this:
 
- `# rpm -i http://cvmrepo.web.cern.ch/cvmrepo/yum/cvmfs/EL/5/x86_64/cvmfs-release-2-4.el6.noarch.rpm`
+ `# rpm -i http://cvmrepo.web.cern.ch/cvmrepo/yum/cvmfs/EL/6/x86_64/cvmfs-release-2-4.el6.noarch.rpm`
 
 1. Do this command on both machines to install the package and dependencies:
 
