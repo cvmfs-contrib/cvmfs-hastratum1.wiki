@@ -47,6 +47,9 @@ These are the instructions for installing from rpm.  They have been tested only 
    ```
    <br>(but copy the same result to both machines, don't re-run it on both)
 
+ OSG stratum 1s should additionally add this to `/etc/cvmfs/hastratum1.conf`:
+ * `EXTRAKEYS=/etc/cvmfs/keys/opensciencegrid.org.pub`
+
  After have made your edits on one machine, copy the files to the other machine so they're identical.
 
 1. Create `/etc/httpd/conf.d/cvmfs.conf` with the following contents
