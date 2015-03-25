@@ -1,4 +1,4 @@
-Welcome to the **cvmfs-hastratum1** documentation.  This package is a set of scripts used for managing a Highly Available [CVMFS](http://cernvm.cern.ch/portal/filesystem) Stratum 1 pair of machines.  Management of which machine is master is done with [Linux-HA's heartbeat](http://linux-ha.org/wiki/Heartbeat) package.
+Welcome to the **cvmfs-hastratum1** documentation.  This package is a set of scripts used for managing a Highly Available [CVMFS](http://cernvm.cern.ch/portal/filesystem) Stratum 1 pair of machines.  Management of which machine is master can be done with [Linux-HA's heartbeat](http://linux-ha.org/wiki/Heartbeat) package or some other external mechanism.
 
 Please choose one of the following topics:
 
