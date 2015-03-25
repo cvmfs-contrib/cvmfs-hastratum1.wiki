@@ -42,7 +42,7 @@ These are the instructions for installing from rpm.  They have been tested only 
  * HOST1NAME and HOST2NAME - fully qualified domain names of your two machines
  * HOST1IP and HOST2IP - the IP addresses of your two machines
  * GATEWAYIP (heartbeat only) - the IP address of a well-known, always up nearby service that represents connectivity to the internet, usually the router gateway address shown in `netstat -rn`
- * SERVICEIP (heartbeat only) - the shared service IP address that is moved back and forth between the two machines
+ * SERVICEIP - the shared service IP address that is moved back and forth between the two machines
  * eth0 (heartbeat only) - change this to your network device shown by `ifconfig` if it is not eth0
  * /storage/cvmfs - you can change this to a different directory if your big filesystem is elsewhere, but don't use /srv/cvmfs because that is used for something else
  * PASSWORD (heartbeat only) - make this a unique, hard to guess password, for example the output of<br>
@@ -108,11 +108,15 @@ These are the instructions for installing from rpm.  They have been tested only 
   # service httpd start
   ```
 
-1. Start heartbeat on both machines:
+1. If you are using heartbeat, start it on both machines:
 
  `# service heartbeat start`
 
  Verify it is working by trying out the commands in the [Intro to working with heartbeat](Intro-to-working-with-heartbeat) page.
+
+ If you are not using heartbeat, make sure that whatever mechanism you use to switch your service IP to from the master to the backup calls this command on the master:
+
+ `/usr/share/cvmfs-hastratum1/push-abort stop`
 
 1. Add the first small repository with this command on either machine (it sets up both machines):
 
