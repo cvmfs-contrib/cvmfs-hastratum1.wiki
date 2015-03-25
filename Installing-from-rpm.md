@@ -16,6 +16,10 @@ These are the instructions for installing from rpm.  They have been tested only 
 
  `# yum -y --enablerepo=cernvm-testing install cvmfs-hastratum1 cvmfs-config-default mod_wsgi`
 
+ If you will be using heartbeat, also do this command:
+
+ `# yum -y install heartbeat`
+
 1. If your site uses kerberos authentication, know that the scripts manage the kerberos credentials so they can run for a long time or from cron.  For that reason you need to add two lines of the following form to ~/.k5login on your machines:
   ```
   host/HOST1NAME@YOUR.DOMAIN
@@ -25,7 +29,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
   If your site does not use kerberos authentication, set up the two machines to be able to connect as root between each other without a password such as with a special key in ~root/.ssh/authorized_keys.
 
-1. For each of the following files, on one of the machines copy them to the corresponding file without a '.in' and then edit the copy:
+1. For each of the following files, on one of the machines copy them to the corresponding file without a '.in' and then edit the copy (ignore the /etc/ha.d files if you are not using heartbeat):
 
  ```
  /etc/cvmfs/hastratum1.conf.in
@@ -37,15 +41,18 @@ These are the instructions for installing from rpm.  They have been tested only 
  Things to change in the files:
  * HOST1NAME and HOST2NAME - fully qualified domain names of your two machines
  * HOST1IP and HOST2IP - the IP addresses of your two machines
- * GATEWAYIP - the IP address of a well-known, always up nearby service that represents connectivity to the internet, usually the router gateway address shown in `netstat -rn`
- * SERVICEIP - the shared service IP address that is moved back and forth between the two machines
- * eth0 - change this to your network device shown by `ifconfig` if it is not eth0
+ * GATEWAYIP (heartbeat only) - the IP address of a well-known, always up nearby service that represents connectivity to the internet, usually the router gateway address shown in `netstat -rn`
+ * SERVICEIP (heartbeat only) - the shared service IP address that is moved back and forth between the two machines
+ * eth0 (heartbeat only) - change this to your network device shown by `ifconfig` if it is not eth0
  * /storage/cvmfs - you can change this to a different directory if your big filesystem is elsewhere, but don't use /srv/cvmfs because that is used for something else
- * PASSWORD - make this a unique, hard to guess password, for example the output of<br>
+ * PASSWORD (heartbeat only) - make this a unique, hard to guess password, for example the output of<br>
    ```
    dd if=/dev/urandom count=4 2>/dev/null | md5sum | cut -c1-32
    ```
    <br>(but copy the same result to both machines, don't re-run it on both)
+
+ * IS_HA_MASTER_CMD (with no heartbeat) - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the master machine
+ * IS_HA_BACKUP_CMD (with no heartbeat) - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the backup machine
 
  OSG stratum 1s should additionally add this to `/etc/cvmfs/hastratum1.conf`:
  * `EXTRAKEYS=/etc/cvmfs/keys/opensciencegrid.org/opensciencegrid.org.pub`
@@ -109,13 +116,13 @@ These are the instructions for installing from rpm.  They have been tested only 
 
 1. Add the first small repository with this command on either machine (it sets up both machines):
 
-  `# add-repository config-egi.egi.eu http://cvmfs-egi.gridpp.rl.ac.uk:8000`
+  `# cvmfsha-add-repository config-egi.egi.eu http://cvmfs-egi.gridpp.rl.ac.uk:8000`
 
-  If anything goes wrong, you will need to run `remove-repository config-egi.egi.eu` on either machine to clean up the partially created repository.
+  If anything goes wrong, you will need to run `cvmfsha-remove-repository config-egi.egi.eu` on either machine to clean up the partially created repository.
 
 1. After a repository is successfully created, try a test run of this command:
 
-  `# pull_and_push`
+  `# cvmfsha-pull-and-push`
 
   It normally runs from cron only on the master machine so all its output goes to logs.  Check the logs in
   ```
@@ -126,7 +133,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
 1. Create /etc/cron.d/cvmfs-hastratum1 with the following line on both machines:
   ```
-  0,15,30,45 * * * * root [ "`cl_status rscstatus 2>/dev/null`" == "all" ] && /usr/sbin/pull_and_push
+  0,15,30,45 * * * * root cvmfsha-is-master && /usr/sbin/cvmfsha-pull-and-push
   ```
   If you're maintaining a large stratum 1, instead of the numbers in the first column use the ones for your site at https://twiki.cern.ch/twiki/bin/view/CvmFS/StratumOnes.
 
