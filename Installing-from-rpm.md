@@ -120,7 +120,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
 1. Add the first small repository with this command on either machine (it sets up both machines):
 
-  `# cvmfsha-add-repository config-egi.egi.eu http://cvmfs-egi.gridpp.rl.ac.uk:8000`
+  `# cvmfsha-add-repository config-egi.egi.eu http://cvmfs-stratum0.gridpp.rl.ac.uk:8000`
 
   If anything goes wrong, you will need to run `cvmfsha-remove-repository config-egi.egi.eu` on either machine to clean up the partially created repository.
 
