@@ -80,7 +80,9 @@ These are the instructions for installing from rpm.  They have been tested only 
       EnableMMAP Off 
       EnableSendFile Off
 
-      AddType application/x-cvmfs .cvmfspublished .cvmfswhitelist
+      <FilesMatch "^\.cvmfs">
+          ForceType application/x-cvmfs
+      </FilesMatch>
 
       Header unset Last-Modified
       FileETag None
