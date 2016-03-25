@@ -54,7 +54,10 @@ These are the instructions for installing from rpm.  They have been tested only 
  * IS_HA_MASTER_CMD (with no heartbeat) - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the master machine
  * IS_HA_BACKUP_CMD (with no heartbeat) - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the backup machine
 
- OSG stratum 1s should additionally add this to `/etc/cvmfs/hastratum1.conf`:
+ There's an optional parameter you can add to `/etc/cvmfs/hastratum1.conf`:
+ * `MAXPARALLELPULL=N` where N is the number of parallel cvmfsha-pull-and-push operations you want to allow.  One is started each time from cron (configured below), but more may be started if previous ones are still running.  The default is 4.  
+
+ OSG stratum 1s should also add this to `/etc/cvmfs/hastratum1.conf`:
  * `EXTRAKEYS=/etc/cvmfs/keys/opensciencegrid.org/opensciencegrid.org.pub`
 
  After have made your edits on one machine, copy the files to the other machine so they're identical.
