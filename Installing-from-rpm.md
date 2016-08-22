@@ -4,17 +4,13 @@ These are the instructions for installing from rpm.  They have been tested only 
 
  `# rpm -i http://frontier.cern.ch/dist/rpms/RPMS/noarch/frontier-release-1.1-1.noarch.rpm`
 
-1. For cvmfs software, on RHEL5-based systems do this:
-
- `# rpm -i http://cvmrepo.web.cern.ch/cvmrepo/yum/cvmfs/EL/5/x86_64/cvmfs-release-2-4.el5.noarch.rpm`
-
- or on RHEL6-based systems do this:
+1. For cvmfs software, on RHEL6-based systems do this:
 
  `# rpm -i http://cvmrepo.web.cern.ch/cvmrepo/yum/cvmfs/EL/6/x86_64/cvmfs-release-2-4.el6.noarch.rpm`
 
-1. Do this command on both machines to install the package and dependencies including cvmfs-2.1.20:
+1. Do this command on both machines to install the package and dependencies including cvmfs-server:
 
- `# yum -y --enablerepo=cernvm-testing install cvmfs-hastratum1 cvmfs-config-default mod_wsgi`
+ `# yum -y install cvmfs-hastratum1 cvmfs-config-default mod_wsgi`
 
  If you will be using heartbeat, also do this command:
 
