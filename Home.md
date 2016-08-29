@@ -6,5 +6,6 @@ Please choose one of the following topics:
 1. [Installing from rpm](Installing-from-rpm)
 1. [Installing from source](Installing-from-source)
 1. [Intro to working with heartbeat](Intro-to-working-with-heartbeat)
+1. [Standalone mode](Standalone-mode)
 1. [Building the rpm](Building-the-rpm)
 
