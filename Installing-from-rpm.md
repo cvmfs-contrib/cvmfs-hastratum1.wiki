@@ -146,6 +146,10 @@ These are the instructions for installing from rpm.  They have been tested only 
   ```
   0 9 * * * root   find /srv/cvmfs/*.*/data/txn -name "*.*" -mtime +2 2>/dev/null|xargs rm -f
   ```
+  and add this entry for running garbage collection daily on all garbage-collectable repositories:
+  ```
+  9 1 * * * root   /usr/sbin/cvmfsha-gc-all >>/var/log/cvmfs/gc.log 2>&1
+  ```
 
 
  
