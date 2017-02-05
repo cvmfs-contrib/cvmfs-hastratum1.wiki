@@ -162,6 +162,7 @@ These are the instructions for installing from rpm.  They have been tested only 
   9 1 * * * root   /usr/sbin/cvmfsha-gc-all >>/var/log/cvmfs/gc.log 2>&1
   ```
 1. If you want to automatically add replicas to your stratum 1 based on what is currently installed on stratum 0s or other stratum 1s, copy `/etc/cvmfs/manage-replicas.conf.in` to `/etc/cvmfs/manage-replicas.conf` and read the documentation in the comments of that file or [online](https://github.com/DrDaveD/cvmfs-hastratum1/blob/master/manage-replicas.conf.in).  Once you're satisfied that it is working, add the following cron entry to have it run once an hour:
+
   ```
   3 * * * * root   /usr/share/cvmfs-hastratum1/manage-replicas >>/var/log/cvmfs/manage-replicas.log 2>&1 
   ```
