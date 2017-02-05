@@ -6,7 +6,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
 1. For cvmfs software, on RHEL6-based systems do this:
 
- `# rpm -i http://cvmrepo.web.cern.ch/cvmrepo/yum/cvmfs/EL/6/x86_64/cvmfs-release-2-4.el6.noarch.rpm`
+ `# rpm -i http://cvmrepo.web.cern.ch/cvmrepo/yum/cvmfs-release-latest.noarch.rpm`
 
 1. Do this command on both machines to install the package and dependencies including cvmfs-server:
 
@@ -99,19 +99,30 @@ These are the instructions for installing from rpm.  They have been tested only 
   WSGISocketPrefix /var/run/wsgi
   WSGIScriptAliasMatch /cvmfs/([^/]+)/api /var/www/wsgi-scripts/cvmfs-api.wsgi/$1
 ```
+  On EL7-based systems (apache httpd 2.4 and later) replace the "Order allow, deny" and "Allow from all" to "Require all granted".
+
   No "RewriteRule" for supporting short repository names because the add-repository command inserts symbolic links for the short name for cern.ch and opensciencegrid.org repositories for backward compatibility.
 
   If you are not using squid, also add `Listen 8000` to the top of the above configuration file.
 
-  Copy the file to the other machine and then run these commands on both machines:
+  Copy the file to the other machine and then run these commands on both machines if they're EL6:
   ```
   # chkconfig httpd on
   # service httpd start
   ```
+  On systemd systems such as EL7, instead run this on both machines:
+  ```
+  # systemctl start httpd
+  ``` 
 
-1. If you are using heartbeat, start it on both machines:
+1. If you are using heartbeat, start it on both machines, like this on EL6 systems:
 
- `# service heartbeat start`
+  `# service heartbeat start`
+
+  On EL7 instead run
+
+  `# systemctl heartbeat start`
+ 
 
  Verify it is working by trying out the commands in the [Intro to working with heartbeat](Intro-to-working-with-heartbeat) page.
 
@@ -150,7 +161,10 @@ These are the instructions for installing from rpm.  They have been tested only 
   ```
   9 1 * * * root   /usr/sbin/cvmfsha-gc-all >>/var/log/cvmfs/gc.log 2>&1
   ```
-
+1. If you want to automatically add replicas to your stratum 1 based on what is currently installed on stratum 0s or other stratum 1s, copy `/etc/cvmfs/manage-replicas.conf.in` to `/etc/cvmfs/manage-replicas.conf` and read the documentation in the comments of that file or [online](https://github.com/DrDaveD/cvmfs-hastratum1/blob/master/manage-replicas.conf.in).  Once you're satisfied that it is working, add the following cron entry to have it run once an hour:
+   ```
+   3 * * * * root   /usr/share/cvmfs-hastratum1/manage-replicas >>/var/log/cvmfs/manage-replicas.log 2>&1 
+   ```
 
  
 
