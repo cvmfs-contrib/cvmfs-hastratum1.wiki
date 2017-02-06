@@ -112,6 +112,7 @@ These are the instructions for installing from rpm.  They have been tested only 
   ```
   On systemd systems such as EL7, instead run this on both machines:
   ```
+  # systemctl enable httpd
   # systemctl start httpd
   ``` 
 
