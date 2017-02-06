@@ -38,7 +38,7 @@ These are the instructions for installing from rpm.  They have been tested only 
  * HOST1NAME and HOST2NAME - fully qualified domain names of your two machines
  * HOST1IP and HOST2IP - the IP addresses of your two machines
  * GATEWAYIP (heartbeat only) - the IP address of a well-known, always up nearby service that represents connectivity to the internet, usually the router gateway address shown in `netstat -rn`
- * SERVICEIP - the shared service IP address that is moved back and forth between the two machines
+ * SERVICEIP (heartbeat only) - the shared service IP address that is moved back and forth between the two machines
  * eth0 (heartbeat only) - change this to your network device shown by `ifconfig` if it is not eth0
  * /storage/cvmfs - you can change this to a different directory if your big filesystem is elsewhere, but don't use /srv/cvmfs because that is used for something else
  * PASSWORD (heartbeat only) - make this a unique, hard to guess password, for example the output of<br>
