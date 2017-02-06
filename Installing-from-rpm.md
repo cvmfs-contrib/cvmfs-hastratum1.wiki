@@ -70,7 +70,7 @@ These are the instructions for installing from rpm.  They have been tested only 
   # Change /cvmfs to where the storage is
   RewriteRule ^/cvmfs/(.*)$ /storage/cvmfs/$1
   <Directory "/storage/cvmfs"> 
-      Options -MultiViews FollowSymLinks -Indexes
+      Options -MultiViews +FollowSymLinks -Indexes
       AllowOverride All 
       Order allow,deny 
       Allow from all
