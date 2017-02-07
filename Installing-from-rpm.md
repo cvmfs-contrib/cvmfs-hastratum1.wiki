@@ -1,6 +1,6 @@
 These are the instructions for installing from rpm.  They have been tested only on RHEL6 and RHEL7 based systems.  All of the install steps have to be performed on both machines; all the configuration on both machines has to be identical.  All the configuration has to be done as the root user.
 
-1. If you will be installing a squid for monitoring, first follow the instructions for installing and configuring squid at https://twiki.grid.iu.edu/bin/view/Documentation/Release3/InstallCvmfsStratum1.  If you will not be, then do just this command from that page on both machines:
+1. If you will be installing a squid for monitoring, first follow the instructions for installing and configuring squid at https://twiki.grid.iu.edu/bin/view/Documentation/Release3/InstallCvmfsStratum1 (sections 4.2 and 5.4).  If you will not be, then do just this command from that page on both machines:
 
  `# rpm -i http://frontier.cern.ch/dist/rpms/RPMS/noarch/frontier-release-1.1-1.noarch.rpm`
 
