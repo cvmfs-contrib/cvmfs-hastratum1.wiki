@@ -65,8 +65,8 @@ These are the instructions for installing from rpm.  They have been tested only 
   RewriteEngine On
   # Point /opt to /cvmfs for backward compatibility of old CERN client configs
   RewriteRule ^/opt/(.*)$ /cvmfs/$1
-  # Mark api URLs as pass-through to be caught by WSGIScriptAliasMatch below
-  RewriteRule ^/cvmfs/([^/]+)/api/(.*)$ /cvmfs/$1/api/$2 [PT]
+  # Point api URLs to the WSGI handler
+  RewriteRule ^/cvmfs/([^/]+)/api/(.*)$ /var/www/wsgi-scripts/cvmfs-server/cvmfs-api.wsgi/$1/$2
   # Change /cvmfs to where the storage is
   RewriteRule ^/cvmfs/(.*)$ /storage/cvmfs/$1
   <Directory "/storage/cvmfs"> 
@@ -74,7 +74,6 @@ These are the instructions for installing from rpm.  They have been tested only 
       AllowOverride All 
       Order allow,deny 
       Allow from all
-
 
       EnableMMAP Off 
       EnableSendFile Off
@@ -89,17 +88,24 @@ These are the instructions for installing from rpm.  They have been tested only 
       ExpiresActive On
       ExpiresDefault "access plus 3 days" 
       ExpiresByType text/html "access plus 15 minutes" 
-      ExpiresByType application/x-cvmfs "access plus 2 minutes"
+      ExpiresByType application/x-cvmfs "access plus 61 seconds"
+      ExpiresByType application/json "access plus 61 seconds"
   </Directory>
 
   # Enable the api functions
-  WSGIDaemonProcess cvmfs-api processes=2 display-name=%{GROUP} \
-        python-path=/usr/share/cvmfs-server/webapi
-  WSGIProcessGroup cvmfs-api
+  WSGIDaemonProcess cvmfs-api threads=64 display-name=%{GROUP} \
+      python-path=/usr/share/cvmfs-server/webapi
+  <Directory /var/www/wsgi-scripts/cvmfs-server>
+      WSGIProcessGroup cvmfs-api
+      WSGIApplicationGroup cvmfs-api
+      Options ExecCGI
+      SetHandler wsgi-script
+      Order allow,deny
+      Allow from all
+  </Directory>
   WSGISocketPrefix /var/run/wsgi
-  WSGIScriptAliasMatch /cvmfs/([^/]+)/api /var/www/wsgi-scripts/cvmfs-api.wsgi/$1
 ```
-  On EL7-based systems (apache httpd 2.4 and later) replace the "Order allow, deny" and "Allow from all" to "Require all granted".
+  On EL7-based systems (apache httpd 2.4 and later) replace the "Order allow, deny" and "Allow from all" lines with "Require all granted".
 
   No "RewriteRule" for supporting short repository names because the add-repository command inserts symbolic links for the short name for cern.ch and opensciencegrid.org repositories for backward compatibility.
 
