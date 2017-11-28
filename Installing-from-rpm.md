@@ -156,9 +156,9 @@ These are the instructions for installing from rpm.  They have been tested only 
 
 1. Create /etc/cron.d/cvmfs-hastratum1 with the following line on both machines:
   ```
-  0,15,30,45 * * * * root cvmfsha-is-master && /usr/sbin/cvmfsha-pull-and-push
+  */5 * * * * root cvmfsha-is-master && /usr/sbin/cvmfsha-pull-and-push
   ```
-  If you're maintaining a large stratum 1, instead of the numbers in the first column use the ones for your site at https://twiki.cern.ch/twiki/bin/view/CvmFS/StratumOnes.
+  If you're maintaining a large stratum 1, instead of the "*/5" in the first column use the value for your site at https://twiki.cern.ch/twiki/bin/view/CvmFS/StratumOnes.
 
   Also add this cron entry for cleaning up old temporary files daily:
   ```
