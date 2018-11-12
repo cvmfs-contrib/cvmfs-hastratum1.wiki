@@ -83,6 +83,7 @@ These are the instructions for installing from rpm.  They have been tested only 
       </FilesMatch>
 
       Header unset Last-Modified
+      RequestHeader unset If-Modified-Since
       FileETag None
 
       ExpiresActive On
