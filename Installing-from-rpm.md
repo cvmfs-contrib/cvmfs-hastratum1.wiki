@@ -41,6 +41,7 @@ These are the instructions for installing from rpm.  They have been tested only 
  * SERVICEIP (heartbeat only) - the shared service IP address that is moved back and forth between the two machines
  * eth0 (heartbeat only) - change this to your network device shown by `ifconfig` if it is not eth0
  * /storage/cvmfs - you can change this to a different directory if your big filesystem is elsewhere, but don't use /srv/cvmfs because that is used for something else
+ * /srv/cvmfs - this is the value (set for SRV) of the directory that pull_and_push looks in to find out the repositories to snapshot.  Set this to a different directory to snapshot a different set of repositories.  At Fermilab we set this to `${OVERRIDE_SRV:-/srv/cvmfs} so we can override the value from different cron jobs to snapshot repositories at different rates, putting some on a fast track.
  * PASSWORD (heartbeat only) - make this a unique, hard to guess password, for example the output of<br>
    ```
    dd if=/dev/urandom count=4 2>/dev/null | md5sum | cut -c1-32
