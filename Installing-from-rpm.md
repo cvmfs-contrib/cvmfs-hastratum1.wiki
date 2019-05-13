@@ -13,12 +13,13 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
 
 1. Do this command on both machines to install the package and dependencies including cvmfs-server:
-
-    `# yum -y install cvmfs-hastratum1 cvmfs-config-default mod_wsgi`
-
+    ```
+    # yum -y install cvmfs-hastratum1 cvmfs-config-default mod_wsgi
+    ```
     If you will be using heartbeat, also do this command:
-    
-    `# yum -y install heartbeat`
+    ```
+    # yum -y install heartbeat
+    ```
 
 1. If your site uses kerberos authentication, know that the scripts manage the kerberos credentials so they can run for a long time or from cron.  For that reason you need to add two lines of the following form to ~/.k5login on your machines:
     ```
