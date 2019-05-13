@@ -4,7 +4,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
 1. Set up the [cvmfs-contrib](https://cvmfs-contrib.github.io) yum repository:
 
-    `# yum install -y https://ecsft.cern.ch/dist/cvmfs/cvmfs-contrib-release/cvmfs-contrib-release-latest.noarch.rpm`
+    ```# yum install -y https://ecsft.cern.ch/dist/cvmfs/cvmfs-contrib-release/cvmfs-contrib-release-latest.noarch.rpm```
 
 1. For cvmfs software, do this:
 
