@@ -8,8 +8,9 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
 
 1. For cvmfs software, do this:
-
-    `# rpm -i http://cvmrepo.web.cern.ch/cvmrepo/yum/cvmfs-release-latest.noarch.rpm`
+    ```
+    # yum install http://cvmrepo.web.cern.ch/cvmrepo/yum/cvmfs-release-latest.noarch.rpm
+    ```
 
 1. Do this command on both machines to install the package and dependencies including cvmfs-server:
 
