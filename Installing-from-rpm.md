@@ -1,6 +1,6 @@
 These are the instructions for installing from rpm.  They have been tested only on RHEL6 and RHEL7 based systems.  All of the install steps have to be performed on both machines; all the configuration on both machines has to be identical.  All the configuration has to be done as the root user.
 
-1. If you will be installing a squid for monitoring, first follow the instructions for installing and configuring squid at https://twiki.grid.iu.edu/bin/view/Documentation/Release3/InstallCvmfsStratum1 (sections 4.2 and 5.4).  
+1. If you will be installing a squid for monitoring, first follow the Open Science Grid instructions for [installing](https://opensciencegrid.org/docs/other/install-cvmfs-stratum1/#installing-frontier-squid-and-frontier-awstats) and [configuring](https://opensciencegrid.org/docs/other/install-cvmfs-stratum1/#configuring-frontier-squid) frontier-squid.  
 
 1. Set up the [cvmfs-contrib](https://cvmfs-contrib.github.io) yum repository:
     ```
