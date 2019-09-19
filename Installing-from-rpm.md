@@ -20,7 +20,7 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
     # yum -y install heartbeat
     ```
-    heartbeat is not officially supported on EL7, but the EL6 rpms still work.  You can install use our yum mirror of it by putting the following in /etc/yum.repos.d/hearbeat.repo:
+    heartbeat is not officially supported on EL7, but the EL6 rpms still work.  You can use our yum mirror of it by putting the following in /etc/yum.repos.d/hearbeat.repo:
     ```
     [heartbeat]
     name=CERN FRONTIER el7 heartbeat repository
@@ -30,7 +30,7 @@ These are the instructions for installing from rpm.  They have been tested only 
     gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-cern-frontier
     protect=1
     ```
-    The gpg key is in [frontier-release rpm](http://frontier.cern.ch/dist/rpms/RPMS/noarch/frontier-release-1.1-1.noarch.rpm) or you can get [download it directly](http://frontier.cern.ch/dist/rpms/cernFrontierGpgPublicKey) and install it in /etc/pki/rpm-gpg/RPM-GPG-KEY-cern-frontier.
+    The gpg key is in [frontier-release rpm](http://frontier.cern.ch/dist/rpms/RPMS/noarch/frontier-release-1.1-1.noarch.rpm) or you can [download it directly](http://frontier.cern.ch/dist/rpms/cernFrontierGpgPublicKey) and install it in /etc/pki/rpm-gpg/RPM-GPG-KEY-cern-frontier.
 
 1. If your site uses kerberos authentication, know that the scripts manage the kerberos credentials so they can run for a long time or from cron.  For that reason you need to add two lines of the following form to ~/.k5login on your machines:
     ```
