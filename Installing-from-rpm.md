@@ -78,8 +78,7 @@ These are the instructions for installing from rpm.  They have been tested only 
     <Directory "/storage/cvmfs"> 
         Options -MultiViews +FollowSymLinks -Indexes
         AllowOverride All 
-        Order allow,deny 
-        Allow from all
+        Require all granted
 
         EnableMMAP Off 
         EnableSendFile Off
@@ -107,35 +106,34 @@ These are the instructions for installing from rpm.  They have been tested only 
         WSGIApplicationGroup cvmfs-api
         Options ExecCGI
         SetHandler wsgi-script
-        Order allow,deny
-        Allow from all
+        Required all granted
     </Directory>
     WSGISocketPrefix /var/run/wsgi
     ```
-    On EL7-based systems (apache httpd 2.4 and later) replace the "Order allow, deny" and "Allow from all" lines with "Require all granted".
+    On EL6-based systems (apache httpd 2.2) replace the "Require all granted" with two lines "Order allow, deny" and "Allow from all".
 
     No "RewriteRule" for supporting short repository names because the add-repository command inserts symbolic links for the short name for cern.ch and opensciencegrid.org repositories for backward compatibility.
 
     If you are not using squid, also add `Listen 8000` to the top of the above configuration file.
 
-    Copy the file to the other machine and then run these commands on both machines if they're EL6:
-    ```
-    # chkconfig httpd on
-    # service httpd start
-    ```
-    On systemd systems such as EL7, instead run this on both machines:
+    Copy the file to the other machine and then run these commands on both machines on systemd systems such as EL7:
     ```
     # systemctl enable httpd
     # systemctl start httpd
     ``` 
+    On EL6, instead run this on both machines:
+    ```
+    # chkconfig httpd on
+    # service httpd start
+    ```
 
-1. If you are using heartbeat, start it on both machines, like this on EL6 systems:
+1. If you are using heartbeat, start it on both machines, like this on EL7 systems:
 
-    `# service heartbeat start`
+    `# systemctl start heartbeat`
 
-    On EL7 instead run
+    On EL6 instead run
 
-    `# systemctl heartbeat start`
+    `# service start heartbeat`
  
 
     Verify it is working by trying out the commands in the [Intro to working with heartbeat](Intro-to-working-with-heartbeat) page.
