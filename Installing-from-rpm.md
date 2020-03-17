@@ -127,7 +127,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
     No "RewriteRule" for supporting short repository names because the add-repository command inserts symbolic links for the short name for cern.ch and opensciencegrid.org repositories for backward compatibility.
 
-    If you are not using squid, also add `Listen 8000` to the top of the above configuration file.
+    If you are not using squid, also add `Listen 8000` and `Listen 8080` to the top of the above configuration file.
 
     Copy the file to the other machine and then run these commands on both machines on systemd systems such as EL7:
     ```
