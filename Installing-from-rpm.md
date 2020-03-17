@@ -55,6 +55,7 @@ These are the instructions for installing from rpm.  They have been tested only 
    * HOST1IP and HOST2IP - the IP addresses of your two machines
    * GATEWAYIP (heartbeat only) - the IP address of a well-known, always up nearby service that represents connectivity to the internet, usually the router gateway address shown in `netstat -rn`
    * SERVICEIP (heartbeat only) - the shared service IP address that is moved back and forth between the two machines
+   * HTTPPORT - the TCP port of apache on the two machines (default 8081)
    * eth0 (heartbeat only) - change this to your network device shown by `ifconfig` if it is not eth0
    * /storage/cvmfs - you can change this to a different directory if your big filesystem is elsewhere, but don't use /srv/cvmfs because that is used for something else
    * /srv/cvmfs - this is the value (set for SRV) of the directory that pull_and_push looks in to find out the repositories to snapshot.  Set this to a different directory to snapshot a different set of repositories.  At Fermilab we set this to `${OVERRIDE_SRV:-/srv/cvmfs}` so we can override the value from different cron jobs to snapshot repositories at different rates, putting some on a fast track.
