@@ -20,7 +20,7 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
     # yum -y install heartbeat
     ```
-    heartbeat is not officially supported on EL7, but the EL6 rpms still work.  You can use our yum mirror of it by putting the following in /etc/yum.repos.d/hearbeat.repo:
+    heartbeat is not officially supported on EL7, but the EL6 rpms still work.  You can use our yum mirror of it by putting the following in /etc/yum.repos.d/heartbeat.repo:
     ```
     [heartbeat]
     name=CERN FRONTIER el7 heartbeat repository
@@ -64,7 +64,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
        (but copy the same result to both machines, don't re-run it on both)
 
-   Parameters to set in `/etc/cvmfs/hastratum1.conf` when not using hearbeat:
+   Parameters to set in `/etc/cvmfs/hastratum1.conf` when not using heartbeat:
    * IS_HA_MASTER_CMD - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the master machine
    * IS_HA_BACKUP_CMD - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the backup machine
 
