@@ -50,25 +50,26 @@ These are the instructions for installing from rpm.  They have been tested only 
    /etc/ha.d/authkeys.in
    ```
 
-   Things to change in the files:
+   Things to change in the `.in` files:
    * HOST1NAME and HOST2NAME - fully qualified domain names of your two machines
    * HOST1IP and HOST2IP - the IP addresses of your two machines
-   * GATEWAYIP (heartbeat only) - the IP address of a well-known, always up nearby service that represents connectivity to the internet, usually the router gateway address shown in `netstat -rn`
-   * SERVICEIP (heartbeat only) - the shared service IP address that is moved back and forth between the two machines
-   * HTTPPORT - the TCP port of apache on the two machines (default 8081)
-   * eth0 (heartbeat only) - change this to your network device shown by `ifconfig` if it is not eth0
    * /storage/cvmfs - you can change this to a different directory if your big filesystem is elsewhere, but don't use /srv/cvmfs because that is used for something else
    * /srv/cvmfs - this is the value (set for SRV) of the directory that pull_and_push looks in to find out the repositories to snapshot.  Set this to a different directory to snapshot a different set of repositories.  At Fermilab we set this to `${OVERRIDE_SRV:-/srv/cvmfs}` so we can override the value from different cron jobs to snapshot repositories at different rates, putting some on a fast track.
+   * GATEWAYIP (heartbeat only) - the IP address of a well-known, always up nearby service that represents connectivity to the internet, usually the router gateway address shown in `netstat -rn`
+   * SERVICEIP (heartbeat only) - the shared service IP address that is moved back and forth between the two machines
+   * eth0 (heartbeat only) - change this to your network device shown by `ifconfig` if it is not eth0
    * PASSWORD (heartbeat only) - make this a unique, hard to guess password, for example the output of<br>
 
        `dd if=/dev/urandom count=4 2>/dev/null | md5sum | cut -c1-32`
 
        (but copy the same result to both machines, don't re-run it on both)
 
-   * IS_HA_MASTER_CMD (with no heartbeat) - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the master machine
-   * IS_HA_BACKUP_CMD (with no heartbeat) - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the backup machine
+   Parameters to set in `/etc/cvmfs/hastratum1.conf` when not using hearbeat:
+   * IS_HA_MASTER_CMD - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the master machine
+   * IS_HA_BACKUP_CMD - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the backup machine
 
-   There's an optional parameter you can add to `/etc/cvmfs/hastratum1.conf`:
+   Optional parameters you may add to `/etc/cvmfs/hastratum1.conf`:
+   * `HTTPPORT=N` where N is the TCP port of apache on the two machines (default 8081)
    * `MAXPARALLELPULL=N` where N is the number of parallel cvmfsha-pull-and-push operations you want to allow.  One is started each time from cron (configured below), but more may be started if previous ones are still running.  The default is 4.  
 
    OSG stratum 1s should also add this to `/etc/cvmfs/hastratum1.conf`:
