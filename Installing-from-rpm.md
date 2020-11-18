@@ -119,7 +119,7 @@ These are the instructions for installing from rpm.  They have been tested only 
         WSGIApplicationGroup cvmfs-api
         Options ExecCGI
         SetHandler wsgi-script
-        Required all granted
+        Require all granted
     </Directory>
     WSGISocketPrefix /var/run/wsgi
     ```
