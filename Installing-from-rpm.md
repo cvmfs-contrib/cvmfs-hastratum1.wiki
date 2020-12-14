@@ -1,4 +1,4 @@
-These are the instructions for installing from rpm.  They have been tested only on RHEL6 and RHEL7 based systems.  All of the install steps have to be performed on both machines; all the configuration on both machines has to be identical.  All the configuration has to be done as the root user.
+These are the instructions for installing from rpm.  They have been tested only on RHEL7 based systems.  All of the install steps have to be performed on both machines; all the configuration on both machines has to be identical.  All the configuration has to be done as the root user.
 
 1. If you will be installing a squid for monitoring and for caching the geoapi calls, first follow the Open Science Grid instructions for [installing](https://opensciencegrid.org/docs/other/install-cvmfs-stratum1/#installing-frontier-squid-and-frontier-awstats) and [configuring](https://opensciencegrid.org/docs/other/install-cvmfs-stratum1/#configuring-frontier-squid) frontier-squid for a CVMFS stratum 1.  
 
@@ -123,7 +123,6 @@ These are the instructions for installing from rpm.  They have been tested only 
     </Directory>
     WSGISocketPrefix /var/run/wsgi
     ```
-    On EL6-based systems (apache httpd 2.2) replace the "Require all granted" with two lines "Order allow, deny" and "Allow from all".
 
     No "RewriteRule" for supporting short repository names because the add-repository command inserts symbolic links for the short name for cern.ch and opensciencegrid.org repositories for backward compatibility.
 
@@ -134,21 +133,11 @@ These are the instructions for installing from rpm.  They have been tested only 
     # systemctl enable httpd
     # systemctl start httpd
     ``` 
-    On EL6, instead run this on both machines:
-    ```
-    # chkconfig httpd on
-    # service httpd start
-    ```
 
 1. If you are using heartbeat, start it on both machines, like this on EL7 systems:
 
     `# systemctl start heartbeat`
-
-    On EL6 instead run
-
-    `# service start heartbeat`
  
-
     Verify it is working by trying out the commands in the [Intro to working with heartbeat](Intro-to-working-with-heartbeat) page.
 
     If you are not using heartbeat, make sure that whatever mechanism you use to switch your service IP to from the master to the backup calls this command on the master:
