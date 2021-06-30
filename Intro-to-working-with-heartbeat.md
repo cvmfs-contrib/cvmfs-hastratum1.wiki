@@ -1,3 +1,5 @@
+NOTE: heartbeat has been replaced by pacemaker in RHEL7.  This page needs to be updated to describe how to use that instead.
+
 Logs for heartbeat go into /var/log/ha-log and /var/log/ha-debug.  When there are problems, it is important to consult them.
 
 To find out which machine is the master, run the command `cl_status rscstatus`.  It should show "all" on the master and "none" on the backup.  You can also do 'ip addr show' or 'ifconfig' and find out if the service IP is being served.
