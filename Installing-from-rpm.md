@@ -180,7 +180,6 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
     3 * * * * root   /usr/share/cvmfs-hastratum1/manage-replicas >>/var/log/cvmfs/manage-replicas.log 2>&1 
     ```
-
  
 
 
