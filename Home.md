@@ -8,4 +8,3 @@ Please choose one of the following topics:
 1. [Intro to working with heartbeat](Intro-to-working-with-heartbeat)
 1. [Standalone mode](Standalone-mode)
 1. [Building the rpm](Building-the-rpm)
-
