@@ -1,6 +1,6 @@
 These are the instructions for installing from rpm.  They have been tested only on RHEL7 based systems.  All of the install steps have to be performed on both machines; all the configuration on both machines has to be identical.  All the configuration has to be done as the root user.
 
-1. If you will be installing a squid for monitoring and for caching the geoapi calls, first follow the Open Science Grid instructions for [installing](https://opensciencegrid.org/docs/other/install-cvmfs-stratum1/#installing-frontier-squid-and-frontier-awstats) and [configuring](https://opensciencegrid.org/docs/other/install-cvmfs-stratum1/#configuring-frontier-squid) frontier-squid for a CVMFS stratum 1.  
+1. If you will be installing a squid for monitoring and for caching the geoapi calls, first follow the Open Science Grid instructions for [installing](https://osg-htc.org/docs/other/install-cvmfs-stratum1/#installing-frontier-squid-and-frontier-awstats) and [configuring](https://osg-htc.org/docs/other/install-cvmfs-stratum1/#configuring-frontier-squid) frontier-squid for a CVMFS stratum 1.  
 
 1. Set up the [cvmfs-contrib](https://cvmfs-contrib.github.io) yum repository:
     ```
@@ -16,6 +16,8 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
     # yum -y install cvmfs-hastratum1 cvmfs-config-default mod_wsgi
     ```
+    On el8, use `python3-mod_wsgi` instead of `mod_wsgi`.
+
     If you will be using heartbeat, also do this command:
     ```
     # yum -y install heartbeat
