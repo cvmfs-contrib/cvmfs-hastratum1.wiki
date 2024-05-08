@@ -18,21 +18,11 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
     On el8, use `python3-mod_wsgi` instead of `mod_wsgi`.
 
-    If you will be using heartbeat, also do this command:
+    If you will be using pacemaker, also do this command:
     ```
-    # yum -y install heartbeat
+    # yum -y install pacemaker
     ```
-    heartbeat is not officially supported on EL7, but the EL6 rpms still work.  You can use our yum mirror of it by putting the following in /etc/yum.repos.d/heartbeat.repo:
-    ```
-    [heartbeat]
-    name=CERN FRONTIER el7 heartbeat repository
-    baseurl=http://frontier.cern.ch/dist/heartbeat-el7/
-    enabled=1
-    gpgcheck=1
-    gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-cern-frontier
-    protect=1
-    ```
-    The gpg key is in the [frontier-release rpm](http://frontier.cern.ch/dist/rpms/RPMS/noarch/frontier-release-1.1-1.noarch.rpm) or you can [download it directly](http://frontier.cern.ch/dist/rpms/cernFrontierGpgPublicKey) and install it in /etc/pki/rpm-gpg/RPM-GPG-KEY-cern-frontier.
+    On el8 you may first need to enable the `ha` yum repo in /etc/yum.repos.d.
 
 1. If your site uses kerberos authentication, know that the scripts manage the kerberos credentials so they can run for a long time or from cron.  For that reason you need to add two lines of the following form to ~/.k5login on your machines:
     ```
