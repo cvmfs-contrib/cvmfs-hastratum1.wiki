@@ -33,30 +33,19 @@ These are the instructions for installing from rpm.  They have been tested only 
 
     If your site does not use kerberos authentication, set up the two machines to be able to connect as root between each other without a password such as with a special key in ~root/.ssh/authorized_keys.
 
-1. For each of the following files, on one of the machines copy them to the corresponding file without a '.in' and then edit the copy (ignore the /etc/ha.d files if you are not using heartbeat):
+1. For the following file, on one of the machines copy it to the corresponding file without a '.in' and then edit the copy:
 
    ```
    /etc/cvmfs/hastratum1.conf.in
-   /etc/ha.d/ha.cf.in
-   /etc/ha.d/haresources.in
-   /etc/ha.d/authkeys.in
    ```
 
-   Things to change in the `.in` files:
+   Things to change:
    * HOST1NAME and HOST2NAME - fully qualified domain names of your two machines
    * HOST1IP and HOST2IP - the IP addresses of your two machines
    * /storage/cvmfs - you can change this to a different directory if your big filesystem is elsewhere, but don't use /srv/cvmfs because that is used for something else
    * /srv/cvmfs - this is the value (set for SRV) of the directory that pull_and_push looks in to find out the repositories to snapshot.  Set this to a different directory to snapshot a different set of repositories.  At Fermilab we set this to `${OVERRIDE_SRV:-/srv/cvmfs}` so we can override the value from different cron jobs to snapshot repositories at different rates, putting some on a fast track.
-   * GATEWAYIP (heartbeat only) - the IP address of a well-known, always up nearby service that represents connectivity to the internet, usually the router gateway address shown in `netstat -rn`
-   * SERVICEIP (heartbeat only) - the shared service IP address that is moved back and forth between the two machines
-   * eth0 (heartbeat only) - change this to your network device shown by `ifconfig` if it is not eth0
-   * PASSWORD (heartbeat only) - make this a unique, hard to guess password, for example the output of<br>
-
-       `dd if=/dev/urandom count=4 2>/dev/null | md5sum | cut -c1-32`
-
-       (but copy the same result to both machines, don't re-run it on both)
-
-   Parameters to set in `/etc/cvmfs/hastratum1.conf` when not using heartbeat:
+  
+   Parameters to set in `/etc/cvmfs/hastratum1.conf` when not using pacemaker:
    * IS_HA_MASTER_CMD - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the master machine
    * IS_HA_BACKUP_CMD - if not using heartbeat, set this to a shell command that can be eval'ed to return a zero exit code if on the backup machine
 
@@ -67,9 +56,9 @@ These are the instructions for installing from rpm.  They have been tested only 
    OSG stratum 1s should also add this to `/etc/cvmfs/hastratum1.conf`:
    * `EXTRAKEYS=/etc/cvmfs/keys/opensciencegrid.org/opensciencegrid.org.pub`
 
-   After have made your edits on one machine, copy the files to the other machine so they're identical.
+   After having made your edits on one machine, copy the file to the other machine so they're identical.
 
-1. Create `/etc/httpd/conf.d/cvmfs.conf` with the following contents
+1. Create `/etc/httpd/conf.d/cvmfs.conf` with the following contents on both machines:
     ```
     Listen 8081
     KeepAlive On
