@@ -63,8 +63,6 @@ These are the instructions for installing from rpm.  They have been tested only 
     Listen 8081
     KeepAlive On
     RewriteEngine On
-    # Point /opt to /cvmfs for backward compatibility of old CERN client configs
-    RewriteRule ^/opt/(.*)$ /cvmfs/$1
     # Point api URLs to the WSGI handler
     RewriteRule ^/cvmfs/([^/]+)/api/(.*)$ /var/www/wsgi-scripts/cvmfs-server/cvmfs-api.wsgi/$1/$2
     # Change /cvmfs to where the storage is
