@@ -20,7 +20,7 @@ These are the instructions for installing from rpm.  They have been tested only 
 
     If you will be using pacemaker, also do this command:
     ```
-    # yum -y install pacemaker
+    # yum -y install pcs
     ```
     On el8 you may first need to enable the `ha` yum repo in /etc/yum.repos.d.
 
