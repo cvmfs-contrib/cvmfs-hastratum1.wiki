@@ -22,7 +22,7 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
     # yum -y install pcs
     ```
-    On el8 you may first need to enable the `ha` yum repo in /etc/yum.repos.d.
+    On el8 you may first need to enable the `ha` yum repo in /etc/yum.repos.d, or on el9 you may first need to enable the `highavailability` repo.
 
 1. If your site uses kerberos authentication, know that the scripts manage the kerberos credentials so they can run for a long time or from cron.  For that reason you need to add two lines of the following form to ~/.k5login on your machines:
     ```
