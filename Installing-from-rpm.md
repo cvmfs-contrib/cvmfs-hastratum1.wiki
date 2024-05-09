@@ -113,13 +113,13 @@ These are the instructions for installing from rpm.  They have been tested only 
     # systemctl start httpd
     ``` 
 
-1. If you are using heartbeat, start it on both machines, like this on EL7 systems:
+1. If you are using pacemaker, start it on both machines, like this:
 
-    `# systemctl start heartbeat`
+    `to be completed`
  
-    Verify it is working by trying out the commands in the [Intro to working with heartbeat](Intro-to-working-with-heartbeat) page.
+    Verify it is working by trying out the commands in the [Intro to working with pacemaker](Intro-to-working-with-pacemaker) page.
 
-    If you are not using heartbeat, make sure that whatever mechanism you use to switch your service IP to from the master to the backup calls this command on the master:
+    If you are not using pacemaker, make sure that whatever mechanism you use to switch your service IP to from the master to the backup calls this command on the master:
 
     `/usr/share/cvmfs-hastratum1/push-abort stop`
 
@@ -154,10 +154,11 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
     9 1 * * * root   /usr/sbin/cvmfsha-gc-all >>/var/log/cvmfs/gc.log 2>&1
     ```
-1. If you want to automatically add replicas to your stratum 1 based on what is currently installed on stratum 0s or other stratum 1s, copy `/etc/cvmfs/manage-replicas.conf.in` to `/etc/cvmfs/manage-replicas.conf` and read the documentation in the comments of that file or [online](https://github.com/DrDaveD/cvmfs-hastratum1/blob/master/manage-replicas.conf.in).  Once you're satisfied that it is working, add the following cron entry to have it run once an hour:
+1. If you want to automatically add replicas to your stratum 1 based on what is currently installed on stratum 0s or other stratum 1s, read the documentation in `/etc/cvmfs/manage-replicas.conf`  or [online](https://github.com/cvmfs-contrib/cvmfs-manage-replicas/blob/master/manage-replicas.conf).  Once you're satisfied that it is working, add the following in `/etc/cron.d/cvmfs-manage-replicas` to have it run once an hour on the master and backup machines:
 
     ```
-    3 * * * * root   /usr/share/cvmfs-hastratum1/manage-replicas >>/var/log/cvmfs/manage-replicas.log 2>&1 
+    35 * * * * root /usr/bin/cvmfsha-is-master && PATH=$PATH:/usr/sbin /usr/share/cvmfs-hastratum1/manage-replicas-log -c
+    35 * * * * root /usr/bin/cvmfsha-is-backup && PATH=$PATH:/usr/sbin /usr/share/cvmfs-hastratum1/manage-replicas-log -k
     ```
  
 
