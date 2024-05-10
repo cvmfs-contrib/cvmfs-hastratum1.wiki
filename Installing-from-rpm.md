@@ -181,6 +181,7 @@ These are the instructions for installing from rpm.  They have been tested only 
     Locate a common IP address that both nodes can ping, such as a router, so they can verify network connectivity, and run this command replacing PINGADDR with that IP address:
     ```
     # pcs resource create ping ocf:pacemaker:ping host_list=PINGADDR dampen=5s multiplier=1000
+    # pcs cluster enable --all
     ```
     Then the output of `pcs status` should look something like this:
     ```
