@@ -113,8 +113,7 @@ These are the instructions for installing from rpm.  They have been tested only 
     # systemctl start httpd
     ``` 
 
-1. 
-    If you are not going pacemaker, make sure that whatever mechanism you use to switch your service IP to from the master to the backup calls this command on the master and skip the rest of this step:
+1.  If you are not using pacemaker, make sure that whatever mechanism you use to switch your service IP to from the master to the backup calls this command on the master and skip the rest of this step:
 
     `/usr/share/cvmfs-hastratum1/push-abort stop`
 
