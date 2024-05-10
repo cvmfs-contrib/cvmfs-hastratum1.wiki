@@ -2,4 +2,4 @@ To install from source instead of from rpm, simply check out a copy of the sourc
 ```
 make PREFIX=/ install
 ```
-Then follow all but the first two steps in the [Installing from rpm](Installing-from-rpm) page.
+Then follow all but the install of cvmfs-hastratum1 in the [Installing from rpm](Installing-from-rpm) page.
