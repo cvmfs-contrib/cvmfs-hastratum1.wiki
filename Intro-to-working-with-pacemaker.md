@@ -13,7 +13,7 @@ and inserting the lines
 [Service]
 Restart=no
 ```
-Then you can do a kill -9 on pacemaker, and reboot. Don't forget to remove the Restart=no when done testing. The backup should takeover after 15 seconds and keep control even after the master is fully back up.  Do the test process twice, once when each of the machines is master, to make sure it automatically switches in both directions.
+Then you can do a kill -9 on pacemakerd, and reboot. Don't forget to remove the Restart=no when done testing. The backup should takeover after 15 seconds and keep control even after the master is fully back up.  Do the test process twice, once when each of the machines is master, to make sure it automatically switches in both directions.
 
 Note that if networking is stopped on one machine for more than 15 seconds and then restarted, or one machine freezes for that long, or for some other reason they can't communicate for that long, after communication starts both of the machines will think they're master.  This is known as a "split brain" situation, and pacemaker has a very hard time automatically recovering from it.  It's best to avoid that situation completely.  It helps to have a second point-to-point network between the machines so they can still communicate if there's a network outage.  If it does get in the situation, the logs will show there's a split brain, `pcs status` will show no `Current DC`.  To manually recover, you may be able to do `service pacemaker stop` on one of the machines, but even that might not work.  Sometimes you need to shut both of them down, and then restart them one at a time.
 
