@@ -113,15 +113,63 @@ These are the instructions for installing from rpm.  They have been tested only 
     # systemctl start httpd
     ``` 
 
-1. If you are using pacemaker, start it on both machines, like this:
+1. 
+    If you are not going pacemaker, make sure that whatever mechanism you use to switch your service IP to from the master to the backup calls this command on the master and skip the rest of this step:
 
-    `to be completed`
+    `/usr/share/cvmfs-hastratum1/push-abort stop`
+
+    If you are using pacemaker, start it on both machines, like this, roughly following the [clusterlabs documentation](https://clusterlabs.org/pacemaker/doc/2.1/Clusters_from_Scratch/singlehtml/#configure-the-cluster-software):
+    ```
+    # firewall-cmd --permanent --add-service=high-availability
+    # firewall-cmd --reload
+    # systemctl start pcsd
+    # systemctl enable pcsd
+    # passwd hacluster
+    ```
+    Set a common password for the `hacluster` login on both machines.
+
+    Then on one machine (either one), configure the cluster, replacing HOST1NAME and HOST2NAME with the names of your two nodes and CLUSTERNAME with a cluster name of your choice:
+    ```
+    # pcs host auth HOST1NAME HOST2NAME
+    ```
+    When it prompts for Username enter `hacluster` and the password that you set the login to above.
+    ```
+    # pcs cluster setup CLUSTERNAME HOST1NAME HOST2NAME
+    # pcs cluster start --all
+    # pcs property set stonith-enabled=false
+    # pcs resource create cvmfsha-push-abort ocf:heartbeat:cvmfsha-push-abort
+    ```
+    Locate a common IP address that both nodes can ping, such as a router, so they can verify network connectivity, and run this command replacing PINGADDR with that IP address:
+    ```
+    # pcs resource create ping ocf:pacemaker:ping host_list=PINGADDR dampen=5s multiplier=1000
+    ```
+    Then a `psc status` should look something like this:
+    ```
+        Cluster name: CLUSTERNAME
+    Cluster Summary:
+      * Stack: corosync (Pacemaker is running)
+      * Current DC: HOST1NAME (version 2.1.6-9.1.el8_9-6fdc9deea29) - partition with quorum
+      * Last updated: Thu May  9 21:36:20 2024 on HOST1NAME
+      * Last change:  Thu May  9 21:35:30 2024 by root via cibadmin on HOST1NAME
+      * 2 nodes configured
+      * 2 resource instances configured
+
+    Node List:
+      * Online: [ HOST1NAME HOST2NAME ]
+
+    Full List of Resources:
+      * cvmfsha-push-abort	(ocf::heartbeat:cvmfsha-push-abort):	 Started HOST1NAME
+      * ping	(ocf::pacemaker:ping):	 Started HOST1NAME
+
+    Daemon Status:
+      corosync: active/disabled
+      pacemaker: active/enabled
+      pcsd: active/enabled
+    ```
+    If you also have a virtual IP address to move to the master, follow the directions on creating an [active/passive cluster](https://clusterlabs.org/pacemaker/doc/2.1/Clusters_from_Scratch/singlehtml/#create-an-active-passive-cluster).
  
     Verify it is working by trying out the commands in the [Intro to working with pacemaker](Intro-to-working-with-pacemaker) page.
 
-    If you are not using pacemaker, make sure that whatever mechanism you use to switch your service IP to from the master to the backup calls this command on the master:
-
-    `/usr/share/cvmfs-hastratum1/push-abort stop`
 
 1. Add the first small repository with this command on either machine (it sets up both machines):
 
