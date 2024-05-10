@@ -7,7 +7,7 @@ In order to manually swap which machine is master, run `pcs cluster stop HOSTNAM
 It's important to test the manual swaps, and to also simulate a crash of the master machine to make sure that the backup takes over automatically.  If you have physical access to the machine, power-cycle it.  If you don't have physical access but have console access, you can stop networking and then reboot.  If you have neither, on the machine to test temporarily override systemd restart by doing
 ```
 # systemctl edit pacemaker
-``
+```
 and inserting the lines
 ```
 [Service]
