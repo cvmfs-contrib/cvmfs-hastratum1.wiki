@@ -127,7 +127,7 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
     Set a common password for the `hacluster` login on both machines.
 
-    Then on one machine (either one), configure the cluster, replacing HOST1NAME and HOST2NAME with the names of your two nodes and CLUSTERNAME with a cluster name of your choice:
+    Then on one machine (either one), configure the cluster, replacing HOST1NAME and HOST2NAME with the fully qualified names of your two nodes and CLUSTERNAME with a cluster name of your choice:
     ```
     # pcs host auth HOST1NAME HOST2NAME
     ```
