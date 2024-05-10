@@ -111,7 +111,47 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
     # systemctl enable httpd
     # systemctl start httpd
-    ``` 
+    ```
+
+1. Enable incoming connections through the firewall on both machines:
+    ```
+    # firewall-cmd --permanent --add-port=8000/tcp
+    # firewall-cmd --permanent --add-port=8080/tcp
+    # firewall-cmd --permanent --add-port=8081/tcp
+    # firewall-cmd --reload
+    ```
+
+1. Add the first small repository with this command on either machine (it sets up both machines):
+
+    `# cvmfsha-add-repository config-egi.egi.eu http://cvmfs-stratum0.gridpp.rl.ac.uk:8000`
+
+    If anything goes wrong, you will need to run `cvmfsha-remove-repository config-egi.egi.eu` on either machine to clean up the partially created repository.
+
+1. After a repository is successfully created, try a test run of this command:
+
+    `# cvmfsha-pull-and-push`
+
+    It normally runs from cron only on the master machine so all its output goes to logs.  Check the logs in
+    ```
+    /var/log/cvmfs/cvmfs-pull.log
+    /var/log/cvmfs/cvmfs-push.log
+    ```
+    To verify that the repository was successfully pulled and pushed without errors.
+
+1. Create /etc/cron.d/cvmfs-hastratum1 with the following line on both machines:
+    ```
+    */5 * * * * root cvmfsha-is-master && /usr/sbin/cvmfsha-pull-and-push
+    ```
+    If you're maintaining a large stratum 1, instead of the "*/5" in the first column use the value for your site at https://twiki.cern.ch/twiki/bin/view/CvmFS/StratumOnes.
+
+    Also add this cron entry for cleaning up old temporary files daily:
+    ```
+    0 9 * * * root   find /srv/cvmfs/*.*/data/txn -name "*.*" -mtime +2 2>/dev/null|xargs rm -f
+    ```
+    and add this entry for running garbage collection daily on all garbage-collectable repositories:
+    ```
+    9 1 * * * root   /usr/sbin/cvmfsha-gc-all >>/var/log/cvmfs/gc.log 2>&1
+    ```
 
 1.  If you are not using pacemaker, make sure that whatever mechanism you use to switch your service IP to from the master to the backup calls this command on the master and skip the rest of this step:
 
@@ -169,38 +209,6 @@ These are the instructions for installing from rpm.  They have been tested only 
  
     Verify it is working by trying out the commands in the [Intro to working with pacemaker](Intro-to-working-with-pacemaker) page.
 
-
-1. Add the first small repository with this command on either machine (it sets up both machines):
-
-    `# cvmfsha-add-repository config-egi.egi.eu http://cvmfs-stratum0.gridpp.rl.ac.uk:8000`
-
-    If anything goes wrong, you will need to run `cvmfsha-remove-repository config-egi.egi.eu` on either machine to clean up the partially created repository.
-
-1. After a repository is successfully created, try a test run of this command:
-
-    `# cvmfsha-pull-and-push`
-
-    It normally runs from cron only on the master machine so all its output goes to logs.  Check the logs in
-    ```
-    /var/log/cvmfs/cvmfs-pull.log
-    /var/log/cvmfs/cvmfs-push.log
-    ```
-    To verify that the repository was successfully pulled and pushed without errors.
-
-1. Create /etc/cron.d/cvmfs-hastratum1 with the following line on both machines:
-    ```
-    */5 * * * * root cvmfsha-is-master && /usr/sbin/cvmfsha-pull-and-push
-    ```
-    If you're maintaining a large stratum 1, instead of the "*/5" in the first column use the value for your site at https://twiki.cern.ch/twiki/bin/view/CvmFS/StratumOnes.
-
-    Also add this cron entry for cleaning up old temporary files daily:
-    ```
-    0 9 * * * root   find /srv/cvmfs/*.*/data/txn -name "*.*" -mtime +2 2>/dev/null|xargs rm -f
-    ```
-    and add this entry for running garbage collection daily on all garbage-collectable repositories:
-    ```
-    9 1 * * * root   /usr/sbin/cvmfsha-gc-all >>/var/log/cvmfs/gc.log 2>&1
-    ```
 1. If you want to automatically add replicas to your stratum 1 based on what is currently installed on stratum 0s or other stratum 1s, read the documentation in `/etc/cvmfs/manage-replicas.conf`  or [online](https://github.com/cvmfs-contrib/cvmfs-manage-replicas/blob/master/manage-replicas.conf).  Once you're satisfied that it is working, add the following in `/etc/cron.d/cvmfs-manage-replicas` to have it run once an hour on the master and backup machines:
 
     ```
