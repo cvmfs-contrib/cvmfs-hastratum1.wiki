@@ -142,7 +142,7 @@ These are the instructions for installing from rpm.  They have been tested only 
     ```
     # pcs resource create ping ocf:pacemaker:ping host_list=PINGADDR dampen=5s multiplier=1000
     ```
-    Then a `psc status` should look something like this:
+    Then the output of `pcs status` should look something like this:
     ```
         Cluster name: CLUSTERNAME
     Cluster Summary:
