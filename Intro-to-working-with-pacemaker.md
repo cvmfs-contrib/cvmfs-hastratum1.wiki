@@ -1,5 +1,7 @@
 Log messages for pacemaker go into /var/log/pacemaker/pacemaker.log and for pcsd go into /var/log/pcsd/pcsd.log.  When there are problems, it is important to consult them.
 
+Learn about how to set up a virtual IP address in pacemaker using one of the internet guides such as [this one](https://www.simplified.guide/pacemaker/create-floating-ip-address).
+
 To find out which machine is the master, run the command `pcs status`.  The name of the current master is shown on the line labled "Current DC".  You can also do 'ip addr show' or 'ifconfig' and find out if a service IP is being served if you have one of those configured.
 
 In order to manually swap which machine is master, run `pcs cluster stop HOSTNAME && pcs cluster start HOSTNAME` where HOSTNAME is the name of the current master.
